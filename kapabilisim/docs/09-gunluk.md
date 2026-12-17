@@ -4,6 +4,13 @@
 
 ---
 
+## 17.12.2026 — 18. tur
+
+- Proje kılavuzu yazıldı: `KILAVUZ.md` (kullanım, admin, SEO, kelime stratejisi, blog akışı, aylık görev, dönüşüm ölçümü, entegrasyonlar, güvenlik/yedekleme, sorun giderme).
+- GitHub deposu: gizli dosyaların (`config.php`, `storage/app.key`, uploads, loglar) depoda olmadığı doğrulandı. LF/CRLF uyarısı zararsız.
+
+---
+
 ## 16.12.2026 — 17. tur (içerik planı ve otomasyon)
 
 - **[ONAY BEKLİYOR] 4 yeni blog taslağı** (migration 008): web sitesi yaptırmadan önce 10 soru, hazır e-ticaret paketi mi özel site mi, kurumsal sitede olması gerekenler, SEO ajansı seçerken dikkat edilecekler.
