@@ -96,7 +96,7 @@ Tüm anahtarlar ve kimlikler **yalnızca admin panelinden** girilir, veritabanı
 ```
 websitesi\
 ├── index.php              Ön denetleyici (tüm istekler buradan)
-├── install.php            Tek seferlik kurulum (bitince silinir)
+├── install.php            Tek seferlik kurulum (bitince kendini kilitler)
 ├── .htaccess              Temiz URL + iç klasörlere erişim engeli
 ├── config\config.example.php   → config.php olarak kopyalanır (git'e girmez)
 ├── app\
@@ -141,7 +141,7 @@ websitesi\
 2. phpMyAdmin'de veritabanı oluştur: `kapabilisim`, karşılaştırma `utf8mb4_general_ci`.
 3. `websitesi\config\config.example.php` dosyasını aynı klasöre `config.php` adıyla kopyala. WAMP varsayılanı: kullanıcı `root`, şifre boş.
 4. Tarayıcıda `http://localhost/claude/kapabilisim/websitesi/install.php` aç, admin e-posta ve şifresini belirle.
-5. `install.php` dosyasını sil.
+5. Kurulum bitince `install.php` kilitlenir (`storage/installed.lock`), silmek gerekmez.
 6. Site: `http://localhost/claude/kapabilisim/websitesi/` — Admin: `.../websitesi/admin`
 7. Admin > Ayarlar'dan DeepL ve EVDS anahtarlarını gir, "test et" butonlarıyla kontrol et.
 

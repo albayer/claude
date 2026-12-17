@@ -78,7 +78,7 @@ kapabilisim\
 2. phpMyAdmin'de `kapabilisim` veritabanını **utf8mb4_general_ci** ile oluşturun.
 3. `websitesi\config\config.example.php` → aynı klasöre `config.php` olarak kopyalayın (WAMP varsayılanı: kullanıcı `root`, şifre boş).
 4. `http://localhost/claude/kapabilisim/websitesi/install.php` adresini açın, admin e-posta ve şifrenizi (en az 10 karakter) belirleyin.
-5. **`install.php` dosyasını silin.**
+5. Kurulum bitince `storage\installed.lock` oluşur ve `install.php` bir daha çalışmaz; dosya depoda kalabilir (başka bilgisayarda kurulum için gerekli).
 
 ### Güncellemeler nasıl uygulanıyor? (migration)
 
@@ -344,6 +344,8 @@ Hepsi **admin > Ayarlar ve entegrasyonlar**'dan girilir. Anahtarlar veritabanın
 | `websitesi\config\config.php` | Veritabanı bağlantı bilgileri. Git'e girmez |
 | Veritabanı | phpMyAdmin > `kapabilisim` > Dışa aktar |
 | `websitesi\assets\uploads\` | Yüklenen logo, referans ve blog görselleri. Git'e girmez |
+
+**Neden git'e girmiyorlar?** `storage\` içinde yalnızca `.htaccess` ve `logs\.gitkeep` depoya girer; `app.key` gizli anahtar, `installed.lock` o bilgisayardaki kurulumun işareti, loglar da o bilgisayara ait kayıtlardır. Bu bilinçli bir ayardır (`websitesi\.gitignore`). Başka bilgisayara taşırken `app.key`, `installed.lock`, `config.php`, `assets\uploads\` ve veritabanı yedeğini USB veya şifreli bir bulut klasörüyle elle taşıyın; boş kurulum yapacaksanız yalnızca `install.php`'yi çalıştırmanız yeterlidir.
 
 ### Git'e girmeyenler (`websitesi\.gitignore`)
 
